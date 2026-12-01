@@ -414,7 +414,7 @@ td code{white-space:nowrap}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#intro" aria-label="코빛 처음으로"><span class="glyph" aria-hidden="true"></span>코빛<small>Korean Coding</small></a>
-    <span class="updated" id="updated" title="이 사이트가 마지막으로 바뀐 날짜와 시각이에요">마지막 수정 · 2026-12-01 20:31</span>
+    <span class="updated" id="updated" title="이 사이트가 마지막으로 바뀐 날짜와 시각이에요">마지막 수정 · 2026-12-01 20:40</span>
     <nav class="nav" aria-label="바로 가기">
       <a href="#learn">학습</a>
       <a href="#ide">편집기</a>
@@ -1837,7 +1837,7 @@ const LESSONS = [
 const STAGES = LESSONS;
 
 let prog = store.get('gn-progress', {});
-const unlockAll = false;
+const unlockAll = Array.isArray(window.__KB_DEV_IDS) && window.__KB_DEV_IDS.indexOf(window.__kbUser) >= 0;
 let sIdx = Math.min(store.get('gn-stage', 0), LESSONS.length - 1);
 // 예전 형식({q, task})의 기록도 이어서 쓴다
 function sp(i) {
@@ -2320,6 +2320,13 @@ $('#loginForm').addEventListener('submit', async e => {
   fails = 0; $('#liPw').value = '';
   enter({ uid: keyOf(id), name: u.name }, $('#liKeep').checked);
 });
+
+/* 개발자 계정: 모든 단계가 해금된 계정. 어느 기기에서든 이 아이디로 로그인할 수 있게 심어 둔다. (비밀번호는 알아볼 수 없는 암호값만 저장) */
+window.__KB_DEV_IDS = ['bobos10212'];
+const DEV_ACCOUNTS = {
+  'bobos10212': { name: 'bobos10212', salt: 'R13DdmuhvlN7j7I/mmrJyw==', hash: '3Na0kOcHlEskUd+52NVNuUVmmGtmIv9tKQrVqVD4acc=', iter: 150000, created: 1796125219024, dev: true }
+};
+try { const _all = users(); let _ch = false; for (const _k in DEV_ACCOUNTS) { if (!_all[_k]) { _all[_k] = DEV_ACCOUNTS[_k]; _ch = true; } } if (_ch) writeUsers(_all); } catch (e) {}
 
 /* 시작: 저장된 로그인이 있으면 바로 들어간다 (localStorage가 지워져도 쿠키 백업으로 기억) */
 try { $('#liKeep').checked = LS.get('kb:keep', true) !== false; } catch (e) {}
